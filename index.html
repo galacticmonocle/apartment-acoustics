@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Apartment Acoustics · Interactive 3D study</title>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Room Studio · Interiors & Acoustics</title>
 <style>
 *{box-sizing:border-box}body{margin:0;color:#1c302f;background:#eef0ec;font:14px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;--teal:#086f61;--line:#dce1dc;--muted:#60716c}
 button,input,select{font:inherit;color:inherit;cursor:pointer}button,select{border:1px solid var(--line);border-radius:8px;background:white;padding:9px 13px;font-size:13px;font-weight:550;display:inline-flex;align-items:center;justify-content:center;gap:7px;transition:background .15s}button:hover{background:#e8f3ef}svg{vertical-align:middle;flex-shrink:0}button.active{background:#153e38;color:white;border-color:#153e38}
@@ -20,12 +20,60 @@ dialog{max-width:min(620px,93vw);max-height:88dvh;border:0;border-radius:18px;pa
 @media(min-width:1000px) and (max-height:810px){section{padding:14px 19px}label{margin-top:11px}#metrics{margin-top:12px;padding:10px}#presets{margin:10px 0}#plot{height:90px}#modes{margin-top:10px}#modes button{padding:7px}#intro{top:18px}}
 @media(max-width:1050px){main{grid-template-columns:1fr 306px}.brand span{display:none}header{padding:0 14px}section{padding:17px}#intro{left:16px}#layers{right:12px;top:12px}#layers button{font-size:0;gap:0}nav button{padding:8px}#legend{left:12px;bottom:12px;width:225px}#tools{right:12px;bottom:12px}#hint{right:12px;bottom:70px}}
 @media(max-width:800px){header{height:101px;flex-wrap:wrap;gap:2px;padding:7px 12px}nav{order:3;width:100%}nav button{flex:1;font-size:12px;white-space:nowrap}.brand{font-size:19px}main{display:block;height:auto}#view{height:57dvh;min-height:380px}#intro{top:14px}#intro h1{margin:5px 0}#dims{font-size:11px}#legend{padding:9px;width:190px;font-size:11px}#keys{font-size:10px}#tools button{padding:5px}#hint{display:none}aside{border:0}#bar{margin:6px 0}#layers{top:9px}.tag{font-size:10px;padding:4px}section{padding:19px}.cap{font-size:9px}}
+#studioBar{height:64px;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:0 24px;background:#fffefa;border-bottom:1px solid #dcded7}
+.studioBrand{display:flex;align-items:center;gap:10px;font-size:21px;font-weight:650;letter-spacing:-.9px;color:#21332d}
+.studioBrand svg{color:#bb552e}.switcher,.sunset{display:flex;align-items:center;gap:3px;border-radius:12px;padding:4px;background:#efefea}
+.switcher button,.sunset button{border:0;background:none;color:#414940;padding:9px 16px}
+.switcher .active,.sunset .active{background:#223c35;color:white}
+#brief{justify-self:end;background:transparent}
+#studio{height:calc(100dvh - 64px);display:grid;grid-template-columns:minmax(0,1fr) 354px}
+#lab{height:calc(100dvh - 132px)}
+#lab #error,#studioError{z-index:10}
+body.design #acHeader,body.design #lab,body:not(.design) #studio{display:none}
+#stage{position:relative;min-width:0;min-height:0;overflow:hidden;background:#d8cab9}
+#interior{display:block;width:100%;height:100%;touch-action:none;cursor:grab}
+#interior:active{cursor:grabbing}
+#daypart,#vantage,#reframe{position:absolute;background:#fffef8ee;box-shadow:0 3px 20px #21150918;backdrop-filter:blur(14px)}
+#daypart{top:22px;left:22px}#reframe{top:22px;right:22px;padding:12px;border:0;border-radius:11px}
+#vantage{bottom:38px;left:50%;transform:translateX(-50%)}#cameraNote{position:absolute;bottom:14px;left:0;right:0;color:white;font-size:11px;text-align:center;text-shadow:0 1px 5px #000;pointer-events:none}
+#designControls{background:#fffefb;overflow:auto;scrollbar-width:thin;color:#22332c}
+.pad{padding:18px 21px;border-bottom:1px solid #e6e5de}
+.eyebrow{font-size:10px;font-weight:650;letter-spacing:1.55px;color:#67736b;text-transform:uppercase}
+#styles{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:12px 0}
+#styles button{padding:0;overflow:hidden;display:block;text-align:left;background:#fffefb;color:#21342f;border:1px solid #deded7;border-radius:10px}
+#styles button.active{border-color:#1d4437;box-shadow:0 0 0 1px #1d4437;background:#f0f3eb}
+#styles button:hover{border-color:#758477}
+#styles button svg{display:block;width:100%;height:52px}#styles button span{display:flex;align-items:center;justify-content:space-between;font-size:12px;padding:8px 9px}
+#styles button.active span:after{content:'✓';color:#145346;font-weight:bold}
+#caption{font-size:13px;line-height:1.52;color:#4c5b52}
+#swatches{display:flex;gap:8px;margin:9px 0 12px}
+#swatches label{display:flex;flex-direction:column;align-items:flex-start;font-size:11px;gap:5px;margin:0;flex:1;cursor:pointer}
+#swatches input{border:0;border-radius:7px;padding:0;background:transparent;width:100%;min-width:0;height:31px;overflow:hidden}
+#swatches input::-webkit-color-swatch-wrapper{padding:0}#swatches input::-webkit-color-swatch{border:1px solid #30332519;border-radius:7px}
+.layers label{margin:0;gap:5px;cursor:pointer;font-size:12px}.layers input{accent-color:#1b5849;margin:0}
+#sceneName{font-size:12px;color:#785b4d}
+#zoneSliders label{margin:0;font-size:12px}
+#zoneSliders>div{display:grid;grid-template-columns:112px 1fr 35px;align-items:center;gap:8px;margin-top:13px}
+#zoneSliders input{margin:0}#zoneSliders output{text-align:right;font-size:12px}
+#saveLook,#compare{flex:1}#saveLook{color:white;background:#21483e}#compare:disabled{opacity:.52}#savedInfo{font-size:12px}
+#designNotes h2{font-size:28px;margin-top:15px;letter-spacing:-.85px}
+#designNotes .chips{display:flex;margin:14px 0;gap:7px;flex-wrap:wrap;font-size:11px}
+#designNotes .chips div{flex:1;min-width:74px}#designNotes .chips i{display:block;height:35px;border-radius:6px;border:1px solid #0001;margin-bottom:4px}
+#designNotes .chips b{display:block;margin-top:3px}
+#designNotes ol{padding-left:17px;font-size:13px;line-height:1.55;color:#52645a}#designNotes li{margin:6px 0}
+@media(min-width:901px) and (max-height:850px){.pad{padding:13px 18px}#styles button svg{height:41px}#styles{margin:9px 0;gap:7px}#zoneSliders>div{margin-top:11px}#caption{font-size:12px}}
+@media(max-width:900px){#studio{display:block;height:auto}#stage{height:60dvh;min-height:335px}#studioBar{height:58px;padding:0 12px;gap:5px}.studioBrand{font-size:17px;gap:5px}.studioBrand svg{width:24px}#brief{padding:8px;font-size:12px}.switcher button,.sunset button{padding:8px 11px;font-size:12px}#daypart,#reframe{top:12px}#daypart{left:12px}#reframe{right:12px;padding:10px}#styles{grid-template-columns:repeat(4,1fr)}#lab{height:auto}#vantage{bottom:29px}#cameraNote{bottom:9px}}
+@media(max-width:600px){#styles{grid-template-columns:1fr 1fr}#brief,.studioBrand{font-size:0;gap:0}#studioBar{grid-template-columns:1fr auto 1fr}#stage{height:47dvh;position:sticky;top:0;z-index:3}.pad{padding:14px 16px}#styles button svg{height:36px}#styles button span{padding:6px 8px}#designControls{overflow:visible}#lab{display:block}#designNotes{padding:18px}#vantage button{padding:8px 9px}}
 </style></head>
-<body>
-<header><div class="brand"><svg width="32" height="32" viewBox="0 0 32 32" stroke="#097766" stroke-width="3.1" stroke-linecap="round"><path d="M2 14v5M8 9v14M14 3v26M20 6v18M26 11v9M31 15v2"/></svg>Acoustics<span>Apartment study</span></div>
+<body class="design">
+<div id="studioBar">
+<div class="studioBrand"><svg width="30" height="32" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M2 25V9L16 2l14 7v16l-14 6ZM2 9l14 7 14-7M16 16v15M9 12v9l7 3.5 7-3.5V12M9 6l14 7"/></svg>Room Studio</div>
+<div class="switcher"><button id="interiorTab" class="active">Interiors</button><button id="soundTab" data-i="waves">Acoustics</button></div>
+<button id="brief" data-i="plan">Design guide</button></div>
+<header id="acHeader"><div class="brand"><svg width="32" height="32" viewBox="0 0 32 32" stroke="#097766" stroke-width="3.1" stroke-linecap="round"><path d="M2 14v5M8 9v14M14 3v26M20 6v18M26 11v9M31 15v2"/></svg>Acoustics<span>Apartment study</span></div>
 <nav id="views"><button data-v="flat" data-i="home">Apartment</button><button data-v="room" data-i="sofa" class="active">Living room</button><button data-v="plan" data-i="plan">Top view</button></nav>
 <button id="info" data-i="info">Model notes</button></header>
-<main><div id="view">
+<main id="lab"><div id="view">
 <canvas id="scene" aria-label="Interactive apartment model. Drag to orbit, scroll to zoom, click the sound map to inspect a point."></canvas>
 <div id="intro"><div class="cap">Apartment &nbsp; / &nbsp; Stereo study</div><h1 id="heading">Living room</h1><div id="dims"></div></div>
 <div class="float" id="layers"><button id="walls" data-i="walls" title="Switch between full walls and cutaway">Full walls</button><button class="active" id="map" data-i="layers" title="Toggle sound field">Sound map</button></div>
@@ -46,6 +94,29 @@ dialog{max-width:min(620px,93vw);max-height:88dvh;border:0;border-radius:18px;pa
 <p id="reading"></p><canvas id="plot" aria-label="Bass response relative to room median in decibels"></canvas>
 <p id="insight"></p></section>
 </aside></main>
+<div id="studio">
+<div id="stage">
+<canvas id="interior" aria-label="Perspective view of the apartment. Drag to look around or scroll to zoom."></canvas>
+<div class="sunset" id="daypart"><button data-time="0">Day</button><button data-time="1">Evening</button><button data-time="2">Music</button></div>
+<button id="reframe" data-i="fit" title="Reset camera" aria-label="Reset camera"></button>
+<div id="vantage" class="sunset"><button data-eye="0">Lounge</button><button data-eye="1">Kitchen</button><button data-eye="2">Sofa</button><button data-eye="3">Dining</button></div>
+<div id="cameraNote">Drag to look around &nbsp; · &nbsp; Scroll to zoom</div>
+</div>
+<div id="designControls">
+<div class="pad">
+<div class="row"><div class="eyebrow">01 &nbsp; / &nbsp; Choose a style</div><button id="defaults" class="link" data-i="turn">Reset</button></div>
+<div id="styles"></div>
+<div id="caption"></div>
+</div>
+<div class="pad">
+<div class="row"><div class="eyebrow">02 &nbsp; / &nbsp; Walls &amp; objects</div><button class="link" id="restore">Original palette</button></div>
+<div id="swatches"></div>
+<div class="row layers"><label><input id="art" type="checkbox" checked> Wall art</label><label><input id="decor" type="checkbox" checked> Accessories</label><label><input id="string" type="checkbox" checked> Garland</label></div>
+</div>
+<div class="pad" id="zoneBox"><div class="row"><div class="eyebrow">03 &nbsp; / &nbsp; Light zones</div><span id="sceneName"></span></div><div id="zoneSliders"></div></div>
+<div class="pad"><div class="row"><button id="saveLook">Save this look</button><button id="compare" disabled>View saved</button></div><p id="savedInfo">Save a favourite here to compare it with another style.</p></div>
+</div></div>
+<dialog id="designNotes"><div class="row"><div class="eyebrow">Room Studio &nbsp; / &nbsp; Design guide</div><button id="dismiss" data-i="close" aria-label="Close guide"></button></div><div id="guideBody"></div></dialog>
 <dialog id="notes"><div class="row"><h2>How to read this study</h2><button id="close" data-i="close" aria-label="Close"></button></div>
 <h3>Apartment layout</h3><p>The scanned lighting plan gives 93.07 m² usable including a 7.24 m² terrace. The open room is marked 35.17 m². Its nominal envelope uses 2.41 + 7.03 m along the TV wall and 3.77 m across. Partitions, columns, openings and built-ins are traced approximately. Furniture, glazing details and finishes are illustrative. Full walls restores the assumed height. The roof stays off for visibility.</p>
 <label for="height">Ceiling height <output id="heightVal">2.80 m</output></label><input id="height" type="range" min="2.5" max="3.1" step=".05" value="2.8">
@@ -347,6 +418,7 @@ function position(){
  camera.position.set(Math.sin(yaw)*t,Math.sin(pitch),Math.cos(yaw)*t).multiplyScalar(44).add(target);camera.lookAt(target);camera.updateMatrixWorld();dirty=true
 }
 function draw(){
+ if(document.body.classList.contains("design"))return;
  if(!dirty)return;dirty=false;
  render.render(scene,camera);
  let w=canvas.clientWidth,h=canvas.clientHeight;
@@ -486,10 +558,419 @@ $('best').onclick=()=>preset(base);$('rear').onclick=()=>preset(rear);
 $('reset').onclick=()=>{cfg.height=2.8;hz=75;$('hz').value=hz;playing=true;full=false;setView('room');preset(base);setMode('zones')};
 let last=0;
 function frame(t){
- if(mode==='waves'&&playing&&showMap&&t-last>=33){phase+=Math.min(.08,(t-last)/1000)*hz*2*Math.PI/135;last=t;paint()}
+ if(!document.body.classList.contains('design')&&mode==='waves'&&playing&&showMap&&t-last>=33){phase+=Math.min(.08,(t-last)/1000)*hz*2*Math.PI/135;last=t;paint()}
  draw();requestAnimationFrame(frame)
 }
-window.onresize=()=>{resize();chart()};
+window.onresize=()=>{if(!document.body.classList.contains("design")){resize();chart()}};
 layout();setView('room');setMode('zones');compute(0);requestAnimationFrame(frame);
+;(()=>{
+const schemes=[
+ {title:'Mid-century',cols:['#e8dbc4','#abc0ad','#a75a35','#73422c','#e7c08a','#214e45','#c67931','#f1e4c9'],caption:'Sage behind the sofa, a cognac lounge chair and walnut. Three abstract prints echo the green speakers.',paint:'Keep the TV end warm ivory. Paint the wall behind the sofa a dusty sage in a flat finish. Carry the ivory back into the kitchen.',diy:'Make three 50 × 70 cm prints with torn-paper shapes in ochre, pine and rust. Hang them with 9 cm gaps, centred over the sofa at about 1.55 m to the middle of the frames.',objects:'Look for a low walnut media bench, a caramel swivel chair, an oval coffee table and a woven cream rug. Add a tall leafy plant and a single amber vase.',light:'An opal globe above the table and a conical reading lamp soften the darker wood. Keep the track above the art warm.'},
+ {title:'Bauhaus',cols:['#ece6d8','#f4e7cd','#c34429','#26312c','#e8c15a','#164ba1','#d44727','#191f26'],caption:'Cobalt, vermilion and sun yellow on warm white. A graphic mural and black steel give the room a playful DIY feel.',paint:'Keep a matte, off-white field around the TV. Use the long opposite wall for saturated colour, leaving the room ends quiet.',diy:'Tape a 2.8 × 1.45 m rectangle above the sofa. Draw a circle with a string compass, mask the vertical bars, then roll on blue and red in separate passes. Test the mural on paper first.',objects:'Choose a blue sofa, a red lounge chair, black tubular frames and a geometric flatweave. Repeat the yellow only in small objects and lamp shades.',light:'Use a row of primary-colour pendants at the table. Let the shelf and garland add colour at night, with the TV backlight low.'},
+ {title:'Italian 70s',cols:['#d4b28b','#a84e33','#ec782d','#68351f','#e9af51','#6d7448','#ef8941','#fae2ad'],caption:'A terracotta wall, olive upholstery and an orange mushroom lamp. Curved stripes tie the artwork to the rug.',paint:'Use muted clay on the sofa wall and a sandy neutral around the screen. Choose matte finishes to avoid reflections from the glazing.',diy:'Paint a 2.9 × 1.55 m panel with four nested arches. Mark one centre, use a pencil on a string for each radius, then extend the ends down with tape. Repeat the colours in a smaller dining print.',objects:'Pair an olive modular sofa with a rounded orange chair, smoked wood, a deep-pile rug and small ceramic vessels. Keep the console clear at both ends.',light:'Use an amber dome over dinner and a mushroom lamp for reading. For music, combine a violet wash behind the TV with warm pink light above the sofa.'},
+ {title:'Modern Deco',cols:['#34484c','#164a49','#bc9250','#412f2d','#d5b672','#d4c5ae','#a95048','#f1e3cc'],caption:'Deep teal, ivory upholstery and brushed brass. A fan-pattern triptych catches warm pools of light.',paint:'Try deep blue-green behind the sofa, with a gentler slate on the TV wall. Keep the ceiling cream to preserve light in the long room.',diy:'Frame three 55 × 80 cm dark panels. Mark a fan of fine lines with a ruler and gold paint pen. Use slim brass-coloured frames and centre the set at seated eye level or slightly above.',objects:'Use cream upholstery, a burgundy chair and a thin brass base under the oval table. A symmetrical arrangement of books and ceramics keeps the display calm.',light:'Use a brass bar with opal globes for dining. Graze the panels with three warm picture lights. Dim the garland for a quieter evening.'}
+];
+const times=['Day','Evening','Music'],channels=['Kitchen task','Dining pendant','Reading lamp','TV backlight','Art & garland'];
+const scenes=[[40,16,5,0,10],[70,72,78,35,60],[8,18,24,85,96]];
+let selected=2,part=0,eye=0,paints=schemes[selected].cols.slice(),levels=scenes[0].slice(),saved=null,back=null;
+const controls=['art','decor','string'],paintLabels=['TV wall','Sofa wall','Accent','Wood','Rug','Sofa'];
+const keyName='roomStudio.design.v1';
+function capture(){return {selected,part,paints:[...paints],levels:[...levels],flags:controls.map(id=>$(id).checked)}}
+try{let v=JSON.parse(localStorage.getItem(keyName));if(v&&schemes[v.selected]&&times[v.part]&&v.paints.length===8&&v.paints.every(c=>/^#[a-f0-9]{6}$/i.test(c))&&v.levels.length===5&&v.flags.length===3)saved=v}catch{}
+function poster(i){
+ let c=schemes[i].cols;
+ return '<svg viewBox="0 0 160 60" preserveAspectRatio="xMidYMid slice"><rect width="160" height="60" fill="'+c[1]+'"/>'+[
+ '<circle cx="125" cy="12" r="32" fill="#b46537"/><path d="M22 60V32a28 28 0 0156 0v28" fill="#254c3e"/><path d="M40 60V42a19 19 0 0138 0v18" fill="#f3e5c4"/><path d="M84 55q12-43 50-22v22" fill="#e1ae53"/>',
+ '<rect x="14" y="6" width="46" height="55" fill="#1e4db7"/><path d="M60 60A59 59 0 01119 1v59" fill="#ca3e24"/><circle cx="115" cy="19" r="17" fill="#f4c837"/><path d="M127 60l23-51M115 60l23-51" stroke="#23211e" stroke-width="5"/>',
+ ['#f8e6ab','#e79936','#80301f','#e56d2e','#5e603d'].map((col,j)=>'<path d="M'+(26+j*10)+' 80V58a'+(54-j*10)+' '+(54-j*10)+' 0 0 1 '+(108-j*20)+' 0" fill="none" stroke="'+col+'" stroke-width="11"/>').join(''),
+ Array.from({length:5},(_,k)=>'<g transform="translate('+(k*40)+' 62)">'+Array.from({length:11},(_,j)=>'<path d="M0 0L'+(38*Math.sin((j-5)*.23))+' '+(-48*Math.cos((j-5)*.23))+'" stroke="#dfbc70" fill="none"/>').join('')+'</g>').join('')
+ ][i]+'</svg>'
+}
+$('styles').innerHTML=schemes.map((p,i)=>'<button data-look="'+i+'">'+poster(i)+'<span>'+p.title+'</span></button>').join('');
+$('swatches').innerHTML=paintLabels.map((t,i)=>'<label>'+t+'<input type="color" id="paint'+i+'"></label>').join('');
+$('zoneSliders').innerHTML=channels.map((t,i)=>'<div><label for="zone'+i+'">'+t+'</label><input id="zone'+i+'" type="range" min="0" max="100" step="1"><output id="out'+i+'"></output></div>').join('');
+const studio=new T.Scene(),lens=new T.PerspectiveCamera(63,1,.025,55),out=new T.WebGLRenderer({canvas:$('interior'),antialias:true});
+out.setPixelRatio(Math.min(window.devicePixelRatio,1.8));out.shadowMap.enabled=true;out.shadowMap.type=T.PCFSoftShadowMap;out.shadowMap.autoUpdate=false;
+const ambient=new T.HemisphereLight(0xfff8ec,0xe5c7ac,1.6),day=new T.DirectionalLight(0xffedc9,2.1);
+studio.add(ambient,day,day.target);day.position.set(13.6,4.3,1.35);day.target.position.set(5,0,2.4);day.castShadow=true;
+Object.assign(day.shadow.camera,{left:-5,right:5,bottom:-4,top:4,near:.1,far:22});day.shadow.mapSize.set(2048,2048);day.shadow.bias=-.00015;day.shadow.normalBias=.012;day.shadow.radius=3;
+let world=group(studio),deco,artwork,wire;
+const lights=Array.from({length:7},()=>{let l=new T.PointLight(0xffc28b,0,5,1.6);studio.add(l);return l});
+const baseGeo=new Set([cube,round,ball]),sharedGeo=new Map();
+let glows=[],signals=[],textures=[],localMats=[],skyMat,glassMat;
+const material=opts=>{let m=new T.MeshStandardMaterial(opts);localMats.push(m);return m};
+function ink(c){let m=new T.MeshBasicMaterial(typeof c==='object'?c:{color:c});localMats.push(m);return m}
+function clear(){
+ world.traverse(o=>{if(o.geometry&&!baseGeo.has(o.geometry))o.geometry.dispose()});
+ world.clear();for(let x of [...textures,...localMats])x.dispose();
+ glows=[];signals=[];textures=[];localMats=[]
+}
+function texture2(w,h,paint,grain=0){
+ const cn=document.createElement('canvas');cn.width=w;cn.height=h;
+ const a=cn.getContext('2d');paint(a,w,h);
+ if(grain){
+ let im=a.getImageData(0,0,w,h),v=im.data,seed=217;
+ for(let i=0;i<v.length;i+=4){seed=seed*16807%2147483647;let n=(seed/2147483647-.5)*grain;v[i]+=n;v[i+1]+=n;v[i+2]+=n}a.putImageData(im,0,0)
+ }
+ let map=new T.CanvasTexture(cn);map.colorSpace=T.SRGBColorSpace;map.anisotropy=4;textures.push(map);return map
+}
+function pane(p,x,y,z,w,h,m,rot=0,tilt=0){
+ let q=mesh(p,new T.PlaneGeometry(w,h),m,x,y,z,1,1,1);q.rotation.set(tilt,rot,0,'YXZ');q.castShadow=false;return q
+}
+function soft(p,x,y,z,w,h,d,r,c){
+ let key=[w,h,d,r].join('/'),g=sharedGeo.get(key);
+ if(!g){
+ g=new T.BoxGeometry(w,h,d,12,10,12);let b=g.attributes.position,n=g.attributes.normal;
+ let p=new T.Vector3(),v=new T.Vector3(),hi=new T.Vector3(w/2-r,h/2-r,d/2-r),lo=hi.clone().negate();
+ for(let i=0;i<b.count;i++){p.fromBufferAttribute(b,i);v.copy(p).clamp(lo,hi);p.sub(v).normalize();n.setXYZ(i,p.x,p.y,p.z);v.addScaledVector(p,r);b.setXYZ(i,v.x,v.y,v.z)}
+ sharedGeo.set(key,g);baseGeo.add(g)
+ }
+ return mesh(p,g,c,x,y,z,1,1,1)
+}
+function rod(p,a,b,r,c){let v=new T.Vector3(...a),d=new T.Vector3(...b).sub(v);let o=cyl(p,...v.addScaledVector(d,.5).toArray(),r,d.length(),c);o.quaternion.setFromUnitVectors(new T.Vector3(0,1,0),d.normalize());return o}
+let shadeMap,haloMap;
+function ao(p,x,z,w,d,y=.009,k=.46){
+ let m=ink({map:shadeMap,color:0x301907,transparent:true,opacity:k,depthWrite:false});pane(p,x,y,z,w,d,m,0,-Math.PI/2)
+}
+function bulb(p,x,y,z,r,i,c,sy=1){let m=ink(c);signals.push([m,i,c]);let o=ell(p,x,y,z,r,r*sy,r,m);o.castShadow=false;return o}
+function halo(p,x,y,z,w,h,i,c,v=.45,rot=0,tilt=0){
+ let m=ink({map:haloMap,color:c,transparent:true,depthWrite:false,blending:T.AdditiveBlending});glows.push([m,i,v,c]);let o=pane(p,x,y,z,w,h,m,rot,tilt);o.renderOrder=1;return o
+}
+function timber(c){
+ let m=texture2(512,256,(a,w,h)=>{a.fillStyle=c;a.fillRect(0,0,w,h);
+ for(let i=0;i<420;i++){a.beginPath();a.strokeStyle=i%3?'#1a0a0018':'#ffe6b72a';let y=(i*67)%260;a.moveTo(0,y);a.bezierCurveTo(120,y+Math.sin(i)*6,300,y-3,512,y);a.stroke()}},11);
+ return material({map:m,roughness:.55})
+}
+function fabric(c){
+ let map=texture2(256,256,(a,w,h)=>{a.fillStyle=c;a.fillRect(0,0,w,h);for(let i=0;i<256;i+=4){a.fillStyle='#160d0610';a.fillRect(i,0,1,h);a.fillStyle='#fffcf51c';a.fillRect(0,i,w,1)}},22);
+ map.wrapS=map.wrapT=T.RepeatWrapping;map.repeat.set(3,3);
+ return material({map,roughness:.97,bumpMap:map,bumpScale:.0012})
+}
+function printMap(j,rug=false){
+ let [base,wall,accent,wood,gold,sofa,c2,paper]=paints;
+ return texture2(768,512,(a,w,h)=>{
+ a.scale(7.68,5.12);
+ function rect(c,x,y,u,v){a.fillStyle=c;a.fillRect(x,y,u,v)}
+ function dot(c,x,y,r){a.fillStyle=c;a.beginPath();a.arc(x,y,r,0,Math.PI*2);a.fill()}
+ function arc(c,x,y,r,t,start,end){a.beginPath();a.arc(x,y,r,start,end);a.strokeStyle=c;a.lineWidth=t;a.stroke()}
+ let pi=Math.PI;
+ if(j>2&&!rug){
+   let pale=selected===3?'#e7d4a9':'#f9e4c4',darkTone=selected===3?wall:wood;
+   rect(pale,0,0,100,100);
+   if(j===3){
+     dot(accent,69,32,18);
+     for(let q=0;q<4;q++){
+       let y=52+q*12;a.beginPath();a.moveTo(0,y);
+       a.bezierCurveTo(23,y-24,68,y+8,100,y-12);a.lineTo(100,100);a.lineTo(0,100);
+       a.fillStyle=[gold,sofa,c2,darkTone][q];a.fill()
+     }
+     if(selected===3)for(let t=0;t<6;t++)arc(gold,22,32,4+t*3,.82,0,2*pi)
+   }else{
+     rect(darkTone,0,0,100,100);
+     dot(gold,50,45,33);rect(darkTone,0,46,100,32);
+     for(let t=0;t<8;t++)rect(t<3?pale:accent,18+t*1.6,49+t*4,64-t*3.2,2);
+     if(selected===1)rect(sofa,10,5,12,86);
+   }
+   return
+ }
+ rect(rug?gold:selected===3?wall:paper,0,0,100,100);
+ if(selected===0){
+ if(rug){for(let i=0;i<13;i++)arc(i%2?paper:accent,14,100,8+i*7,1,pi,2*pi);rect(sofa,72,0,4,100);return}
+ let tones=[sofa,accent,c2,'#262925'];dot(tones[j%3],j===1?58:38,30,22);
+ a.save();a.translate(55,63);a.rotate(j%2?.35:-.45);rect(tones[(j+1)%3],-21,-28,43,59);a.restore();
+ for(let i=0;i<6;i++)arc('#29362b',44,87,11+i*5,1.9,pi,2*pi);
+ dot(gold,74,74,11)
+ }else if(selected===1){
+ rect(rug?gold:'#f6ead0',0,0,100,100);
+ rect(sofa,5,11,26,78);dot(accent,51,48,23);rect(gold,67,5,25,42);rect(paper,32,72,40,17);
+ for(let i=0;i<5;i++)arc(paper,93,92,7+i*3,1.4,pi,1.5*pi);
+ if(j%2)dot(gold,32,64,14)
+ }else if(selected===2){
+ rect(rug?gold:'#f1cf9f',0,0,100,100);
+ if(rug){for(let j=0;j<10;j++)arc(j%2?sofa:paper,30,30,18+6*j,1.6,0,2*pi);return}
+ if(!rug){dot('#b94420',82,18,10);rect('#d49a69',0,76,100,24)}
+ let tones=[sofa,'#843625',accent,'#f2ac42','#fce0ac',sofa];
+ for(let k=0;k<6;k++){
+ let r=37-k*5.7,x=42,y=56;
+ arc(tones[k],x,y,r,5.86,pi,2*pi);rect(tones[k],x-r-2.9,y-.12,5.83,50);
+ rect(tones[k],x+r-2.9,y-.16,5.83,51)
+ }
+ }else{
+ rect(rug?gold:wall,0,0,100,100);
+ for(let y of [0,50,100])for(let x of [-25,25,75,125]){
+ for(let k=-8;k<=8;k++){let q=k*.13;a.beginPath();a.moveTo(x,y+30);a.lineTo(x+Math.sin(q)*43,y+30-Math.cos(q)*43);a.strokeStyle=rug?wood:gold;a.lineWidth=.85;a.stroke()}
+ arc(rug?wood:gold,x,y+30,43,1.6,-2.62,-.52)
+ }
+ dot(rug?wood:gold,50,49,10)
+ }
+ if(rug){a.fillStyle='#f3deba51';a.fillRect(0,0,100,100)}
+ },rug?30:14)
+}
+function frameArt(p,x,y,z,w,h,back,j,border){
+ let g=group(p,x,y,z);if(back)g.rotation.y=Math.PI;
+ if(border)box(g,0,0,0,w+.047,h+.047,.037,border);
+ pane(g,0,0,.022,w,h,material({map:printMap(j)}))
+}
+function vessel(p,x,y,z,r,h,c){
+ let vs=[[.56,0],[.75,.04],[.97,.23],[1,.52],[.75,.69],[.43,.78],[.39,.98],[.45,1],[.31,1],[.27,.91]].map(([u,v])=>new T.Vector2(r*u,h*v));
+ return mesh(p,new T.LatheGeometry(vs,28),material({color:c,side:T.DoubleSide,roughness:.5}),x,y,z,1,1,1)
+}
+function leaves(p,x,y,z,size,c){
+ let g=group(p,x,y,z);g.scale.setScalar(size);
+ vessel(g,0,0,0,.205,.4,c);
+ for(let i=0;i<17;i++){
+ let theta=i*2.39,h=.62+i*.057,r=.35+.13*Math.cos(i*1.6);
+ let u=Math.sin(theta)*r,v=Math.cos(theta)*r;
+ rod(g,[0,.32,0],[u*.83,h,v*.83],.006,0x35472b);
+ let q=ell(g,u,h+.085,v,.082,.24,.033,[0x375837,0x587542,0x234d32,0x74904c][i%4]);q.rotation.set(.85,theta,.3,'YXZ')
+ }
+}
+function furnish(){
+ clear();deco=group(world);artwork=group(world);wire=group(world);
+ let i=selected,[base,wall,accent,wood,gold,sofa,c2,paper]=paints, H=cfg.height, X=cfg.center,Z=cfg.seat;
+ let grain=timber(wood),cloth=fabric(sofa),leather=fabric(i===3?c2:accent),trim=material({color:i===3?'#ddb569':'#282824',metalness:.26,roughness:.48}),brass=material({color:'#d2a15a',metalness:.33,roughness:.38});
+ let wallMat=material({color:base}),rearMat=material({color:wall}),white=0xf5ebd9;
+ for(let k=0;k<2;k++){
+ let map=texture2(128,128,(a,w,h)=>{let g=a.createRadialGradient(64,64,0,64,64,64);g.addColorStop(0,'#fff');g.addColorStop(.46,k?'#ffffff66':'#ffffffd9');g.addColorStop(1,'#ffffff00');a.fillStyle=g;a.fillRect(0,0,w,h)});
+ if(k)haloMap=map;else shadeMap=map
+ }
+ let floorTex=texture2(1024,512,(a,w,h)=>{
+ a.fillStyle='#956c4d';a.fillRect(0,0,w,h);
+ for(let j=0;j<20;j++)for(let k=-1;k<7;k++){
+ let x=k*171+j*69%171,y=j*25.6;a.fillStyle=['#cfaa80','#d5b28a','#d2af8a','#c9a67f','#dcb995'][(j*35+k*17+2*j+20)%5];a.fillRect(x,y,170.1,25);
+ for(let t=0;t<27;t++){a.fillStyle=t%3?'#6930120b':'#ffffff24';a.fillRect(x+t*83%76,y+(t*11.74)%25,94,.6)}
+ }
+ },12);
+ pane(world,4.72,0,1.885,9.44,3.77,material({map:floorTex}),0,-Math.PI/2);
+ box(world,4.72,H/2,-.09,9.44,H,.18,wallMat);
+ box(world,5.375,H/2,3.86,8.13,H,.18,rearMat);
+ box(world,-.055,H/2,1.885,.11,H,3.77,wallMat);
+ box(world,4.72,H+.055,1.885,9.44,.11,3.77,white).castShadow=false;
+ for(let x of [2.27,6.57])box(world,x,H/2,.065,.30,H,.13,wallMat);
+ box(world,2.26,H/2,3.62,.30,H,.30,rearMat);
+ box(world,4.72,.046,.017,9.44,.092,.032,white);box(world,5.375,.046,3.754,8.13,.092,.032,white);
+ box(world,.67,-.025,4.9,1.34,.05,2.28,0xc0a482);box(world,.67,H/2,6,1.34,H,.09,wallMat);
+ for(let x of [-.045,1.355])box(world,x,H/2,4.9,.09,H,2.26,wallMat);
+ // The terrace view is an illustration, independent of the address.
+ let skyTexture=texture2(1024,512,(a,w,h)=>{
+ let g=a.createLinearGradient(0,0,0,h);g.addColorStop(0,'#5892b2');g.addColorStop(.54,'#f8e6c6');g.addColorStop(1,'#db957a');a.fillStyle=g;a.fillRect(0,0,w,h);
+ for(let j=0;j<2;j++)for(let k=0;k<27;k++){
+ let x=40*k,y=250+38*Math.sin(k*7.7+j*5)+j*57;
+ a.fillStyle=j?'#bfac92':'#d7c8b3';a.fillRect(x,y,42,255);a.fillStyle=j?'#827c71':'#afa690';a.fillRect(x,y,42,3);
+ for(let col=0;col<3;col++)for(let row=0;row<8;row++){a.fillStyle=(k+col+row)%3?'#686c6175':'#fff4d789';a.fillRect(x+4+col*12,y+10+row*18,6,10)}
+ }
+ },5);
+ skyMat=ink({map:skyTexture});pane(world,16,1.16,1.89,30,15,skyMat,-Math.PI/2);
+ box(world,10.43,-.05,1.885,1.98,.1,3.77,0xcac1ae);
+ for(let z of [-.055,3.825])box(world,10.23,H/2,z,1.6,H,.11,white);
+ for(let z of [.02,1.263,2.507,3.75])box(world,9.45,H*.5,z,.055,H,.048,0x423e37);
+ for(let y of [.023,H-.16])box(world,9.45,y,1.885,.07,.065,3.77,0x423e37);
+ box(world,9.45,H-.062,1.885,.11,.13,3.77,white);
+ glassMat=material({color:0xb6d8d8,transparent:true,opacity:.085,depthWrite:false,side:T.DoubleSide});
+ pane(world,9.46,H/2,1.885,3.77,H,glassMat,-Math.PI/2);
+ for(let z of [0,.94,1.885,2.83,3.77])box(world,11.38,.54,z,.04,1.08,.04,0x46483e);
+ box(world,11.38,1.08,1.885,.055,.04,3.77,0x46483e);
+ for(let k=0;k<2;k++)for(let j=0;j<8;j++){
+ let curtain=material({color:0xfff9e9,transparent:true,opacity:.49,side:T.DoubleSide,depthWrite:false});
+ let q=pane(deco,9.28+(j%2)*.048,H/2,.07+k*3.35+j*.045,.072,H-.07,curtain,-Math.PI/2+(j%2?-.68:.68));q.receiveShadow=false
+ }
+ leaves(deco,10.73,0,3.07,1.3,accent);leaves(deco,10.24,0,.61,1.05,white);
+ table(world,10.58,1.9,.65,0,.72,true);chair(world,10.06,2.38,-.72,sofa,1.19);chair(world,10.92,1.27,2.72,sofa,1.19);
+ // Kitchen and dining
+ for(let j=0;j<4;j++){box(world,.3+.6*j,.46,.305,.593,.9,.59,grain);if(j)box(world,.3,.46,.305+.59*j,.59,.9,.582,grain)}
+ box(world,1.205,.922,.31,2.41,.054,.62,white);box(world,.31,.922,1.51,.62,.054,1.78,white);
+ box(world,1.68,.956,.31,.59,.02,.46,trim);box(world,.31,.96,1.12,.42,.022,.63,0x849292);rod(world,[.1,.95,1.12],[.1,1.3,1.12],.02,trim);rod(world,[.1,1.3,1.12],[.26,1.3,1.12],.02,trim);
+ for(let j=0;j<4;j++)box(world,.3+.6*j,2.04,.195,.592,.82,.39,i===1?paper:base);
+ box(world,1.18,1.611,.34,2.24,.022,.035,trim);bulb(world,1.18,1.596,.345,.015,0,'#fff4c9').scale.x=1.1;
+ halo(world,1.2,1.35,.007,2.5,1.02,0,'#ffdea5',.62);
+ lights[0].position.set(1.11,1.5,.57);
+ let dining=group(world,4.29,0,1.62);ao(dining,0,0,2.97,2.07);
+ soft(dining,0,.767,0,1.63,.068,.92,.032,grain);
+ for(let k of [-1,1]){
+ if(i===2||i===3)cyl(dining,k*.52,.36,0,.148,.74,i===3?brass:grain);
+ else for(let j of [-1,1])rod(dining,[k*.69,.735,j*.32],[k*.755,0,j*.372],.035,i===0?grain:trim);
+ for(let j of [-1,1]){
+ let seat=group(dining,k*.42,0,j*.703);seat.rotation.y=j<0?Math.PI:0;
+ soft(seat,0,.46,0,.465,.104,.465,.049,leather);
+ soft(seat,0,.762,.198,.462,.32,.089,.043,leather).rotation.x=.12;
+ for(let s of [-1,1])for(let t of [-1,1])rod(seat,[s*.18,.024,t*.19],[s*.165,t>0?.775:.431,t*.15],.018,trim);
+ cyl(deco,4.29+k*.43,.809,1.62+j*.246,.137,.018,white)
+ }}
+ vessel(deco,4.29,.803,1.62,.09,.24,sofa);for(let t of [-1,0,1]){rod(deco,[4.29,1,1.62],[4.29+t*.12,1.24+.09*Math.cos(t*2),1.65],.005,0x51673e);ell(deco,4.29+t*.12,1.24+.09*Math.cos(t*2),1.65,.041,.048,.036,gold)}
+ let lampY=1.62;
+ if(i===3)rod(world,[3.69,lampY,1.62],[4.89,lampY,1.62],.018,brass);
+ for(let t of (i===1||i===3?[-1,0,1]:[0])){
+ let u=4.29+t*.446,y=lampY+(i===1?Math.abs(t)*.18:0);
+ rod(world,[u,H,1.62],[u,y,1.62],.008,trim);cyl(world,u,H-.025,1.62,.062,.047,trim);
+ if(i===2||i===1){
+ let r=i===2?.335:.16;
+ mesh(world,new T.SphereGeometry(r,36,16,0,Math.PI*2,0,Math.PI*.52),material({color:i===2?accent:[sofa,gold,accent][t+1],side:T.DoubleSide}),u,y,1.62,1,.76,1);
+ bulb(world,u,y-.02,1.62,r*.92,1,'#ffdc9a',.19)
+ }else bulb(world,u,y,1.62,i===3?.129:.205,1,'#ffdeae')
+ }
+ lights[1].position.set(4.29,1.435,1.62);
+ halo(world,4.29,.812,1.62,1.8,1.14,1,'#ffd098',.24,0,-Math.PI/2);
+ // A large dining print and the wall seen from the seating area
+ frameArt(artwork,4.28,1.61,.044,1.69,1.08,false,3,grain);
+ frameArt(artwork,4.09,1.59,3.727,1.02,1.27,true,4,trim);
+ for(let n=0;n<3;n++)box(deco,4.32,.065+n*.105,3.535,1.95,.104,.35,grain);
+ for(let n=0;n<5;n++){box(deco,3.78+n*.078,.433+n%3*.0225,3.52,.066,.234+n%3*.045,.19,[accent,white,gold][n%3])}
+ vessel(deco,4.95,.327,3.545,.14,.425,accent);
+ // TV, green L/R X and listening seat follow the acoustic controls.
+ let tv=group(world,X,0,X<7.645?.134:0);
+ box(tv,0,1.13,.089,1.84,1.045,.066,0x14191c);
+ let screen=texture2(512,256,(a,w,h)=>{let g=a.createLinearGradient(0,0,w,h);g.addColorStop(0,'#121820');g.addColorStop(.66,'#1b2529');g.addColorStop(.67,'#242c30');g.addColorStop(1,'#3b4341');a.fillStyle=g;a.fillRect(0,0,w,h)});
+ pane(tv,0,1.13,.125,1.81,1.018,material({map:screen,roughness:.18}));
+ soft(tv,0,.298,.226,1.77,.319,.415,.028,grain);
+ for(let j of [-1,1])for(let k of [-1,1])rod(tv,[j*.78,.007,.22+k*.15],[j*.76,.147,.22+k*.13],.017,trim);
+ for(let j=-15;j<=15;j++)box(tv,j*.054,.30,.445,.024,.274,.021,grain);
+ ao(tv,0,.29,2.55,.88);
+ for(let j of [-1,1]){
+ let a=X+j*cfg.spread/2,g=group(world,a,0,cfg.front);g.rotation.y=-j*Math.PI/18;ao(g,0,-.12,.66,.72);
+ box(g,0,.024,-.135,.28,.048,.34,dark);box(g,0,.32,-.135,.076,.6,.11,dark);box(g,0,.617,-.135,.183,.022,.22,dark);
+ soft(g,0,.795,-.135,.2,.334,.27,.012,0x137649);
+ for(let [y,r] of [[.744,.078],[.893,.034]]){cyl(g,0,y,.003,r,.014,0x122522).rotation.x=Math.PI/2;ell(g,0,y,.014,r*.62,r*.62,.016,0x303d3b)}
+ for(let sign of [-1,1])cyl(g,sign*.101,.76,-.133,.08,.008,0x1e4537).rotation.z=Math.PI/2;
+ halo(tv,j*.81,1.14,.005,1.64,2.43,3,'#ffb35d',.64)
+ }
+ halo(tv,0,1.59,.006,3.06,1.24,3,'#ffcd85',.62);
+ lights[3].position.set(X,1.84,.32);
+ let rug=material({map:printMap(0,true),roughness:1});
+ pane(world,X,.012,Z-.60,2.92,1.94,rug,0,-Math.PI/2);
+ let couch=group(world,X,0,Z);
+ ao(couch,0,0,3.6,1.69,.019,.78);
+ let r=i===2?.13:i===1?.037:.085;
+ soft(couch,0,.245,0,2.52,.34,.94,r,cloth);
+ for(let t of [-1,0,1]){
+ soft(couch,.748*t,.434,-.082,.741,.213,.77,Math.min(r,.1),cloth);
+ soft(couch,.748*t,.675,.314,.736,.575,.25,Math.min(.12,r),cloth).rotation.x=.12;
+ }
+ for(let sign of [-1,1]){
+ soft(couch,sign*1.193,.529,0,.204,.398,.895,.092,cloth);
+ let q=soft(deco,X+sign*.865,.723,Z-.012,.41,.42,.185,.092,sign<0?leather:fabric(gold));q.rotation.set(-.19,sign*-.12,sign*.23);
+ }
+ let coffee=group(world,X,0,Z-.99);ao(coffee,0,0,1.34,.98,.018,.69);
+ cyl(coffee,0,.364,0,.418,.058,grain).scale.z=.316;
+ if(i===1||i===3)for(let k of [-1,1])for(let j of [-1,1])rod(coffee,[k*.235,.019,j*.147],[k*.235,.337,j*.147],.016,trim);
+ else cyl(coffee,0,.181,0,.129,.345,grain);
+ for(let j=0;j<2;j++)box(deco,X-.098,.418+j*.035,Z-1.024,.24,.033,.183,j?paper:accent).rotation.y=.22+j*.1;
+ vessel(deco,X+.17,.393,Z-1.024,.062,.132,sofa);
+ let armX=Math.min(X-1.74,5.83),arm=group(world,armX,0,1.46);arm.rotation.y=-1.85;
+ ao(arm,0,0,1.3,1.24,.018,.58);
+ cyl(arm,0,.058,0,.247,.043,trim);cyl(arm,0,.20,0,.059,.287,trim);
+ soft(arm,0,.39,0,.76,.236,.74,.116,leather);
+ soft(arm,0,.692,.278,.742,.715,.21,.103,leather).rotation.x=.26;
+ for(let k of [-1,1])soft(arm,k*.325,.535,.01,.139,.256,.632,.062,leather);
+ let lx=Math.min(5.96,X-1.65),lz=Math.min(Z+.18,3.27);
+ cyl(world,lx,.038,lz,.16,.05,trim);cyl(world,lx,.779,lz,.016,1.5,i===3?brass:trim);
+ if(i===2){
+ mesh(world,new T.SphereGeometry(.227,36,18,0,2*Math.PI,0,Math.PI/2),material({color:accent,side:T.DoubleSide}),lx,1.426,lz,1,.87,1)
+ }else if(i!==3)mesh(world,new T.CylinderGeometry(.098,.218,.268,32,1,true),material({color:i===0?0xffedd0:gold,side:T.DoubleSide}),lx,1.533,lz,1,1,1);
+ bulb(world,lx,i===3?1.54:1.415,lz,i===3?.155:.104,2,'#ffcf8b');
+ lights[2].position.set(lx,1.34,lz);halo(world,lx,1.28,3.743,2.82,2.2,2,'#ffab60',.55,Math.PI);
+ leaves(deco,8.924,0,3.344,.9,white);leaves(deco,2.81,0,3.38,.73,accent);
+ if(i===1||i===2)frameArt(artwork,X,1.707,3.741,i===1?2.8:2.9,i===1?1.45:1.55,true,0,null);
+ else for(let j of [-1,0,1])frameArt(artwork,X+j*(i===0?.59:.65),1.57,3.714,i===0?.50:.55,i===0?.70:.80,true,j+1,i===3?brass:grain);
+ lights[4].position.set(X,2.21,3.11);lights[5].position.set(4.31,2.22,.42);lights[6].position.set(8.81,1.65,2.01);
+ for(let j of [-1,0,1]){
+ let x=X+j*.71;cyl(artwork,x,H-.10,3.31,.044,.17,trim);bulb(artwork,x,H-.19,3.31,.042,4,'#ffe9c2',.2);
+ halo(artwork,x,H-.52,3.655,1.38,1.97,4,'#ffd3a0',.32,Math.PI)
+ }
+ let last;
+ for(let j=0;j<=32;j++){
+ let u=j/32,x=2.54+6.78*u,y=H-.145-.264*Math.abs(Math.sin(u*Math.PI*3)),z=3.63;
+ if(last)rod(wire,last,[x,y,z],.005,trim);last=[x,y,z];
+ let col=['#ff663d','#ffcb50','#53e5c4','#d251fa','#559bff'][j%5];
+ bulb(wire,x,y-.031,z,.031,5,col);halo(wire,x,y-.032,z-.034,.32,.32,5,col,.75,Math.PI)
+ }
+ out.shadowMap.needsUpdate=true;illuminate()
+}
+function illuminate(){
+ let music=part===2;
+ deco.visible=$('decor').checked;wire.visible=$('string').checked;artwork.visible=$('art').checked;
+ let k=levels.map(n=>n/100);k.push(wire.visible?k[4]:0);
+ day.intensity=[2.6,.16,.036][part];ambient.intensity=[1.93,.56,.27][part];
+ ambient.color.set([0xfffaf3,0xffe6d2,0xaab8f7][part]);ambient.groundColor.set([0xe5d6be,0xcb9b79,0xd9909d][part]);
+ skyMat.color.set([0xffffff,0x986981,0x2d305f][part]);studio.background=new T.Color([0xece5d7,0x725972,0x1d2544][part]);
+ const hues=music?[0xffc991,0xff8549,0xff6d43,0x7655ff,0xe04494,0x35bbd8,0x227ffd]:[0xffedc4,0xffce88,0xffb067,0xffbb79,0xffcc88,0xffd5a5,0xffb161];
+ for(let j=0;j<7;j++){
+ let l=lights[j];l.color.set(hues[j]);l.intensity=[2.35,3.8,2.88,1.98,2.36,1.64,music?2.45:.66][j]*k[[0,1,2,3,4,4,5][j]];
+ }
+ for(let [m,id,w,c] of glows){m.color.set(id===5?(music?c:0xffb56b):music?hues[id]:c);m.opacity=w*k[id]}
+ for(let [m,id,c] of signals){
+ m.color.set(id===5?(music?c:0xffc384):c);m.color.multiplyScalar(.18+k[id]*1.63+(part===0?.34:0))
+ }
+ out.shadowMap.needsUpdate=true;redraw()
+}
+let aim=0,tilt=0,fov=60,raf=0;
+function redraw(){
+ if(raf||!document.body.classList.contains('design'))return;
+ raf=requestAnimationFrame(()=>{raf=0;if(!document.body.classList.contains('design'))return;
+ let el=$('interior'),w=el.clientWidth,h=el.clientHeight;
+ if(!w||!h)return;if(out.domElement.width!==Math.floor(w*out.getPixelRatio())||out.domElement.height!==Math.floor(h*out.getPixelRatio()))out.setSize(w,h,false);
+ lens.aspect=w/h;lens.fov=Math.max(32,Math.min(96,fov+Math.max(0,1.46-lens.aspect)*29));lens.updateProjectionMatrix();
+ let v=lens.position;lens.lookAt(v.x+Math.cos(aim)*Math.cos(tilt),v.y+Math.sin(tilt),v.z+Math.sin(aim)*Math.cos(tilt));
+ out.render(studio,lens)
+ })
+}
+function reframe(){
+ const {center:x,seat:z}=cfg;
+ let [u,y,v,a,b,h]=[[9.184,1.47,.685,x-1.32,2.985,70],[3.17,1.52,2.83,7.44,1.49,60],[x,1.045,z-.14,x,.01,65],[1.24,1.61,.91,4.45,1.79,66]][eye];
+ lens.position.set(u,y,v);aim=Math.atan2(b-v,a-u);tilt=[-.135,-.105,.015,-.11][eye];fov=h;redraw()
+}
+const area=$('interior');
+let held=new Map(),dist=()=>{let [a,b]=[...held.values()];return Math.hypot(a.x-b.x,a.y-b.y)};
+area.onpointerdown=e=>{area.setPointerCapture(e.pointerId);held.set(e.pointerId,e)};
+area.onpointermove=e=>{let old=held.get(e.pointerId);if(!old)return;let prev=held.size>1?dist():0;held.set(e.pointerId,e);
+ if(held.size>1)fov=clamp(fov+(prev-dist())*.16,32,89);
+ else{aim-=(e.clientX-old.clientX)*.0046;tilt=clamp(tilt+(e.clientY-old.clientY)*.0035,-1.34,1.34)}
+ redraw()};
+area.onpointerup=area.onpointercancel=e=>held.delete(e.pointerId);
+area.onwheel=e=>{e.preventDefault();fov=clamp(fov+e.deltaY*.034,32,89);redraw()};
+area.ondblclick=$('reframe').onclick=reframe;
+window.addEventListener('resize',redraw);
+let active=(attr,value)=>document.querySelectorAll('['+attr+']').forEach(e=>{let a=Number(e.getAttribute(attr))===value;e.classList.toggle('active',a);e.setAttribute('aria-pressed',String(a))});
+function sync(){
+ active('data-time',part);active('data-look',selected);active('data-eye',eye);
+ $('caption').textContent=schemes[selected].caption;
+ paintLabels.forEach((v,j)=>{$('paint'+j).value=paints[j];$('paint'+j).title=v+' · '+paints[j].toUpperCase()});
+ levels.forEach((v,i)=>{let slider=$('zone'+i);slider.value=v;rangeStyle(slider);$('out'+i).textContent=v+'%'});
+ $('sceneName').textContent=levels.every((v,i)=>v===scenes[part][i])?times[part]:'Custom';
+ $('compare').disabled=!saved;$('compare').textContent=back?'Back to current':'View saved';
+ if(saved)$('savedInfo').textContent=(back?'Comparing with ':'Saved here · ')+schemes[saved.selected].title+' / '+times[saved.part]+'.'
+}
+function selectStyle(n){
+ back=null;selected=n;paints=schemes[n].cols.slice();sync();furnish()
+}
+document.querySelectorAll('[data-look]').forEach(e=>e.onclick=()=>selectStyle(+e.dataset.look));
+document.querySelectorAll('[data-eye]').forEach(e=>e.onclick=()=>{eye=+e.dataset.eye;reframe();sync()});
+document.querySelectorAll('[data-time]').forEach(e=>e.onclick=()=>{back=null;part=+e.dataset.time;levels=scenes[part].slice();sync();illuminate()});
+controls.forEach(t=>$(t).onchange=()=>{back=null;sync();illuminate()});
+let updatePaint;
+paintLabels.forEach((t,i)=>{$('paint'+i).oninput=e=>{back=null;paints[i]=e.target.value;clearTimeout(updatePaint);updatePaint=setTimeout(()=>{furnish();sync()},110)}});
+channels.forEach((t,j)=>$('zone'+j).oninput=e=>{back=null;levels[j]=+e.target.value;sync();illuminate()});
+$('restore').onclick=()=>selectStyle(selected);
+$('defaults').onclick=()=>{part=0;levels=scenes[0].slice();eye=0;controls.forEach(t=>$(t).checked=true);selectStyle(2);reframe()};
+$('saveLook').onclick=()=>{saved=capture();back=null;sync();try{localStorage.setItem(keyName,JSON.stringify(saved))}catch{$('savedInfo').textContent='Saved for this session only.'}};
+$('compare').onclick=()=>{
+ if(!saved)return;
+ let v=back||saved;back=back?null:capture();
+ selected=v.selected;paints=v.paints.slice();part=v.part;levels=v.levels.slice();controls.forEach((id,j)=>$(id).checked=v.flags[j]);sync();furnish()
+};
+$('brief').onclick=()=>{
+ let d=schemes[selected];
+ $('guideBody').innerHTML='<h2>'+d.title+'</h2><p>'+d.paint+'</p><div class="chips">'+paintLabels.map((t,i)=>'<div><i style="background:'+paints[i]+'"></i>'+t+'<b>'+paints[i].toUpperCase()+'</b></div>').join('')+'</div><p>These are screen colours. Check paint samples in daylight and after dark. The suggestions below describe the original style.</p><h3>Make the artwork</h3><p>'+d.diy+'</p><h3>Furniture & accessories</h3><p>'+d.objects+'</p><h3>Lighting · '+times[part]+'</h3><p>'+d.light+'</p><ol>'+channels.map((t,i)=>'<li><b>'+t+' · '+levels[i]+'%</b> '+['Use a diffused strip under the kitchen cabinets.','Hang above the table, about 80–90 cm above its surface.','Place by the kitchen end of the sofa, outside the sound path.','Hide the strip behind the screen and keep glare off the glass.','Aim the spots at the wall. Put the coloured string on a separate switch.'][i]+'</li>').join('')+'</ol><h3>What carries over</h3><p>The 35.17 m² open room uses the same plan, 83″ TV and green speakers as Acoustics. The speaker and sofa positions follow the acoustic controls. Decorative finishes, lights, furniture, terrace scenery and artwork are concepts. Brightness is illustrative. Changing colours or objects does not simulate changes in absorption.</p><p>Drag any view to look around. The camera button restores its framing. The saved look stays in this browser.</p>';
+ $('designNotes').showModal()
+};
+$('dismiss').onclick=()=>$('designNotes').close();
+function toggle(enabled){
+ document.body.classList.toggle('design',enabled);$('soundTab').classList.toggle('active',!enabled);$('interiorTab').classList.toggle('active',enabled);
+ $('brief').style.visibility=enabled?'visible':'hidden';
+ if(enabled){furnish();reframe();sync()}else{resize();chart();dirty=true;render.shadowMap.needsUpdate=true}
+}
+$('soundTab').onclick=()=>toggle(false);$('interiorTab').onclick=()=>toggle(true);
+toggle(true);
+})();
+
 
 </script></body></html>
